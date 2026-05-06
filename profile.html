@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Profile</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="flex flex-col items-center justify-center h-screen bg-gray-100">
+
+<div class="bg-white p-6 rounded shadow w-80 text-center">
+  <h2 class="text-xl mb-4">Profile</h2>
+
+  <div id="user"></div>
+
+  <button id="logout" class="mt-4 bg-red-500 text-white px-4 py-2">
+    Logout
+  </button>
+</div>
+
+<script>
+const userDiv = document.getElementById("user");
+
+// 🔥 get current user
+const getUser = async () => {
+  try {
+    const res = await fetch("https://api.freeapi.app/api/v1/users/current-user", {
+      credentials: "include"
+    });
+
+    const data = await res.json();
+
+    if (res.ok) {
+      const user = data.data;
+
+      userDiv.innerHTML = `
+        <p><b>Username:</b> ${user.username}</p>
+        <p><b>Email:</b> ${user.email}</p>
+        <p><b>Role:</b> ${user.role}</p>
+      `;
+    } else {
+      window.location.href = "login.html";
+    }
+
+  } catch {
+    window.location.href = "login.html";
+  }
+};
+
+getUser();
+
+// 🔥 logout
+document.getElementById("logout").addEventListener("click", async () => {
+  await fetch("https://api.freeapi.app/api/v1/users/logout", {
+    method: "POST",
+    credentials: "include"
+  });
+
+  window.location.href = "login.html";
+});
+</script>
+
+</body>
+</html>

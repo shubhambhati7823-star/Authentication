@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Register</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="flex justify-center items-center h-screen bg-gray-100">
+
+<div class="bg-white p-6 rounded shadow w-80">
+  <h2 class="text-xl mb-4">Register</h2>
+
+  <form id="form" class="space-y-3">
+    <input id="email" type="email" placeholder="Email" class="w-full p-2 border" required>
+    <input id="username" placeholder="Username" class="w-full p-2 border" required>
+    <input id="password" type="password" placeholder="Password" class="w-full p-2 border" required>
+
+    <select id="role" class="w-full p-2 border">
+      <option value="ADMIN">ADMIN</option>
+      <option value="USER">USER</option>
+    </select>
+
+    <button class="w-full bg-blue-500 text-white p-2">Register</button>
+  </form>
+
+  <p id="msg" class="text-sm mt-2"></p>
+
+  <p class="text-sm mt-2">
+    Already have account? <a href="login.html" class="text-blue-500">Login</a>
+  </p>
+</div>
+
+<script>
+const form = document.getElementById("form");
+const msg = document.getElementById("msg");
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  msg.textContent = "Loading...";
+
+  const data = {
+    email: email.value,
+    username: username.value,
+    password: password.value,
+    role: role.value
+  };
+
+  try {
+    const res = await fetch("https://api.freeapi.app/api/v1/users/register", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify(data)
+    });
+
+    const result = await res.json();
+
+    if (res.ok) {
+      msg.textContent = "✅ Registered successfully!";
+      msg.className = "text-green-600";
+
+      setTimeout(() => {
+        window.location.href = "login.html";
+      }, 1500);
+
+    } else {
+      msg.textContent = "❌ " + result.message;
+      msg.className = "text-red-600";
+    }
+
+  } catch {
+    msg.textContent = "❌ Error occurred";
+  }
+});
+</script>
+
+</body>
+</html>
